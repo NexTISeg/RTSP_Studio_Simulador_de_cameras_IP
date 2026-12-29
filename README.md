@@ -17,6 +17,20 @@ Baixe os instaladores na página de [Releases](../../releases) e confira o hash 
 - Docker e Compose são instalados automaticamente.
 - **Windows 10 ou 11 (x64):** instalador próprio, sem Docker (veja Instalação).
 
+## Capturas de tela
+
+### Tela de Login
+![Tela de Login](screenshots/telalogin.png)
+
+### Página Inicial
+![Página Inicial](screenshots/paginainicial.png)
+
+### Gerenciamento de Vídeos
+![Gerenciamento de Vídeos](screenshots/videos.png)
+
+### Configurações
+![Configurações](screenshots/configuração.png)
+
 ## Instalação
 **Ubuntu (.deb):**
 ```
