@@ -1,0 +1,12 @@
+build/
+dist/
+data/
+.env
+__pycache__/
+*.pyc
+*.db
+*.rsb
+*.pem
+*.deb
+*.exe
+*.zip

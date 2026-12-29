@@ -1,0 +1,31 @@
+name: simcctv
+x-app: &app
+  image: simcctv-app
+  network_mode: host
+  restart: unless-stopped
+  env_file: .env
+  volumes: ["./data:/data"]
+  logging: &log {driver: json-file, options: {max-size: "5m", max-file: "2"}}
+services:
+  web:
+    <<: *app
+    build: .
+    command: python run_web.py
+  streamer:
+    <<: *app
+    pull_policy: never
+    command: python streamer.py
+    depends_on: [web]
+  onvif:
+    <<: *app
+    pull_policy: never
+    command: python onvif.py
+    depends_on: [web]
+  mediamtx:
+    image: bluenviron/mediamtx:1.12.3
+    network_mode: host
+    restart: unless-stopped
+    command: ["/data/mediamtx.yml"]
+    volumes: ["./data:/data"]
+    logging: *log
+    depends_on: [streamer]

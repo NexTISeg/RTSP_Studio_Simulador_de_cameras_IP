@@ -1,0 +1,106 @@
+<nav class="toc"><b>Índice</b><ol>
+<li><a href="#m-intro">O que é o RTSP Studio</a></li><li><a href="#m-acesso">Primeiro acesso e senha</a></li><li><a href="#m-tela">Visão geral da tela</a></li>
+<li><a href="#m-videos">Vídeos</a></li><li><a href="#m-cameras">Câmeras</a></li><li><a href="#m-campos">Campos da câmera</a></li><li><a href="#m-lote">Criar câmeras em lote</a></li>
+<li><a href="#m-vms">Conectar no VMS, NVR ou DVR</a></li><li><a href="#m-eventos">Eventos de movimento</a></li><li><a href="#m-falhas">Simular falhas</a></li>
+<li><a href="#m-config">Configurações gerais</a></li><li><a href="#m-https">HTTPS</a></li><li><a href="#m-backup">Backup e restauração</a></li><li><a href="#m-clientes">Clientes conectados</a></li>
+<li><a href="#m-logs">Logs do sistema</a></li><li><a href="#m-update">Atualização e desinstalação</a></li><li><a href="#m-problemas">Solução de problemas</a></li><li><a href="#m-limites">Limitações e suporte</a></li></ol></nav>
+<section id="m-intro"><h2>O que é o RTSP Studio</h2>
+<p>O RTSP Studio simula câmeras IP de CFTV. Você envia arquivos de vídeo, cria até <b>64 câmeras virtuais</b> e cada uma transmite o seu vídeo em loop por <b>RTSP</b> e pode ser descoberta e cadastrada por <b>ONVIF</b>, como se fosse uma câmera real. Serve para testar VMS, NVRs, DVRs e integrações sem câmeras físicas.</p>
+<ul><li><b>Câmera virtual:</b> um vídeo mais um endereço RTSP e um endereço ONVIF próprios.</li><li><b>Stream principal e secundário:</b> cada câmera pode transmitir uma versão extra do vídeo, com menos resolução, FPS e bitrate (<code>camera1_sub</code>).</li><li><b>Loop contínuo:</b> quando o vídeo termina, recomeça sem derrubar a conexão dos clientes.</li></ul></section>
+<section id="m-acesso"><h2>Primeiro acesso e senha</h2>
+<p>Em uma instalação nova, entre com o usuário <code>admin</code> e a senha <code>admin</code>. O sistema obriga a troca da senha antes de liberar o painel.</p>
+<ul><li><b>Regras da nova senha:</b> mínimo de 6 caracteres, com 1 letra maiúscula, 1 número e 1 caractere especial.</li>
+<li><b>Perguntas de segurança:</b> na troca você pode escolher 3 perguntas e respostas, ou ignorar. Elas permitem recuperar a senha sozinho. Quem ignorar pode configurá-las depois em <i>Configurações &gt; Geral</i>.</li>
+<li><b>Esqueci a senha:</b> na tela de login, clique em <i>Esqueceu a senha?</i> e responda às 3 perguntas. Todas precisam estar corretas. Sem perguntas configuradas, a recuperação não é possível e é preciso contatar o suporte técnico.</li>
+<li><b>Sair:</b> botão <i>Sair</i> no canto superior direito.</li></ul></section>
+<section id="m-tela"><h2>Visão geral da tela</h2>
+<p>No topo ficam o logotipo, os indicadores (total de câmeras, online, fora do ar, clientes RTSP conectados, uso de CPU e de memória e o estado dos serviços RTSP, Vídeo e ONVIF), a chave de tema claro/escuro (sol e lua) e o botão Sair.</p>
+<p>As abas são <b>Câmeras</b>, <b>Vídeos</b> e <b>Configurações</b> (que contém Geral, Clientes conectados, Logs do Sistema, Sobre o sistema e Ajuda). Passe o mouse sobre qualquer botão com ícone para ver o que ele faz.</p></section>
+<section id="m-videos"><h2>Vídeos</h2>
+<ol><li>Abra a aba <b>Vídeos</b>, escolha o arquivo e clique em <b>Enviar vídeo</b>. Aceita MP4, AVI, MKV, MOV e outros formatos que o FFmpeg leia.</li>
+<li>A tabela mostra codec, resolução, FPS, duração e em quantas câmeras o vídeo está sendo usado.</li>
+<li>O botão de olho reproduz o vídeo no navegador (depende de o navegador suportar o formato).</li>
+<li>A lixeira exclui o arquivo. Se ele estiver em uso por alguma câmera, o sistema pede confirmação.</li></ol>
+<p>Também é possível copiar arquivos direto para a pasta de vídeos do servidor: <code>/opt/simulador-cctv/data/videos</code> (Linux) ou <code>C:\ProgramData\RTSP Studio\data\videos</code> (Windows, como administrador). Vários cenários podem usar o mesmo arquivo, e cada câmera continua independente.</p>
+<h3>Quando o vídeo é convertido?</h3>
+<p>O sistema evita recodificar. Se o vídeo for H.264 (ou H.265, quando a câmera usa esse codec), MP4, MOV ou MKV, sem quadros B, e a câmera não alterar resolução, FPS ou bitrate, ele é enviado direto, com pouco uso de CPU. Caso contrário, é convertido <b>uma única vez</b> (a câmera fica como <i>iniciando</i> durante a conversão) e o resultado é reaproveitado.</p></section>
+<section id="m-cameras"><h2>Câmeras</h2>
+<p>Na aba <b>Câmeras</b>, use <b>Adicionar câmera</b> para criar uma. O campo <i>Buscar câmera</i> filtra por nome, vídeo ou endereço. O ícone de copiar ao lado do endereço RTSP copia a URL; passe o mouse sobre o endereço para ver também o endereço ONVIF.</p>
+<h3>Status</h3>
+<ul><li><b>Online (verde):</b> transmitindo.</li><li><b>Iniciando (amarelo):</b> subindo ou convertendo o vídeo.</li><li><b>Erro (laranja):</b> clique no status para ler a mensagem.</li><li><b>Offline (vermelho):</b> parada ou em falha simulada.</li></ul>
+<h3>Botões de cada câmera</h3>
+<ul><li><b>Olho:</b> assiste ao vivo no navegador (a câmera precisa estar online; há alguns segundos de atraso).</li><li><b>Play, Quadrado e Reiniciar:</b> iniciam, param e reiniciam a câmera.</li>
+<li><b>Atividade:</b> dispara um evento de movimento agora.</li><li><b>Raio:</b> simula uma falha por alguns segundos.</li><li><b>Lápis:</b> edita. <b>Copiar:</b> duplica (a cópia nasce desligada). <b>Lixeira:</b> exclui.</li></ul>
+<p>No topo: <b>Iniciar todas</b>, <b>Parar todas</b> e <b>Reiniciar todas</b>. Câmeras ligadas voltam a transmitir sozinhas quando o servidor reinicia.</p></section>
+<section id="m-campos"><h2>Campos da câmera</h2>
+<table><tr><th>Campo<th>Função</tr>
+<tr><td>Nome<td>Identifica a câmera no painel e no ONVIF.</tr>
+<tr><td>Vídeo<td>Arquivo que a câmera transmite.</tr>
+<tr><td>Usuário e Senha<td>Credenciais usadas no RTSP e no ONVIF.</tr>
+<tr><td>Exigir autenticação ONVIF / RTSP<td>Chaves independentes. Desligue uma para deixar aquele serviço aberto, sem senha.</tr>
+<tr><td>Fabricante e Modelo<td>Aparecem nas informações do dispositivo ONVIF.</tr>
+<tr><td>Resolução, FPS, Bitrate<td>Vazio ou 0 mantém o original. Ex.: <code>1280x720</code>. Alterar exige conversão.</tr>
+<tr><td>Stream secundário<td>Liga o segundo stream (<code>camera1_sub</code>) com resolução, FPS e bitrate próprios.</tr>
+<tr><td>Codec<td>H.264 (padrão) ou H.265. O H.265 copia o vídeo se ele já for HEVC; senão converte.</tr>
+<tr><td>Enviar áudio<td>Inclui áudio no stream. Se o vídeo não tiver, envia silêncio.</tr>
+<tr><td>Eventos de movimento<td>Desligado, periódico ou aleatório, com intervalos em segundos (ver capítulo Eventos).</tr>
+<tr><td>Falha agendada<td>Derruba a câmera a cada X minutos, por Y segundos.</tr>
+<tr><td>Ligada<td>Se a câmera deve transmitir.</tr></table>
+<p>Cada câmera tem uma numeração fixa de 1 a 64 e endereços próprios, como <code>rtsp://IP:8554/camera1</code>.</p></section>
+<section id="m-lote"><h2>Criar câmeras em lote</h2>
+<p>O botão <b>Criar em lote</b> cria várias câmeras de uma vez com o mesmo vídeo: escolha o vídeo, a quantidade (respeitando o limite de 64 no total), o prefixo do nome (Camera 1, Camera 2...), o usuário, a senha e se exige autenticação. Depois você pode editar cada uma. Em <i>Configurações &gt; Geral</i> é possível definir um usuário e senha padrão, que já vêm preenchidos ao criar câmeras.</p></section>
+<section id="m-vms"><h2>Conectar no VMS, NVR ou DVR</h2>
+<h3>Por ONVIF</h3>
+<ul><li><b>Endereço IP:</b> o IP do servidor do RTSP Studio.</li><li><b>Protocolo:</b> ONVIF.</li><li><b>Porta HTTP/ONVIF:</b> cada câmera tem a sua. A câmera 1 usa 8001, a 2 usa 8002, e assim por diante (a base pode mudar se a porta estava ocupada; confira passando o mouse sobre o endereço RTSP).</li>
+<li><b>Porta RTSP:</b> normalmente 8554. Alguns equipamentos pedem esse campo.</li><li><b>Usuário e senha:</b> os da câmera no RTSP Studio.</li></ul>
+<p>A descoberta automática (busca de dispositivos) também funciona na mesma rede, porque cada câmera responde individualmente. Em Wi-Fi ou com firewall, pode falhar; nesse caso adicione pelo endereço.</p>
+<h3>Por URL RTSP</h3>
+<p>Use <code>rtsp://IP:8554/camera1</code> (principal) ou <code>rtsp://IP:8554/camera1_sub</code> (secundário), com usuário e senha da câmera quando a autenticação RTSP estiver ligada.</p>
+<h3>Equipamentos testados</h3>
+<table><tr><th>Equipamento<th>Resultado<th>Observação</tr><tr><td>NVR Intelbras iNVD 5132<td>Funciona<td>Autenticação RTSP "Somente Basic"</tr><tr><td>DVR Hikvision (ONVIF)<td>Funciona<td>Exige "Somente Basic"; recusou Digest</tr></table>
+<p>Em <i>Configurações &gt; Geral &gt; Autenticação RTSP</i> há três modos: <b>Somente Basic</b> (padrão), <b>Basic + Digest</b> e <b>Somente Digest</b>. O Basic envia a senha sem criptografia, então use em rede de testes confiável.</p></section>
+<section id="m-eventos"><h2>Eventos de movimento</h2>
+<p>O sistema simula o evento ONVIF de movimento (<code>RuleEngine/CellMotionDetector/Motion</code>) sem analisar o vídeo. Cada evento fica ativo por 5 segundos. Os VMS que assinam eventos ONVIF recebem a notificação.</p>
+<ul><li><b>Manual:</b> botão de atividade na linha da câmera.</li><li><b>Periódico:</b> em <i>Editar câmera</i>, modo Periódico e o intervalo mínimo em segundos.</li><li><b>Aleatório:</b> intervalo sorteado entre o mínimo e o máximo.</li></ul>
+<p>O comportamento pode variar entre fabricantes de VMS.</p></section>
+<section id="m-falhas"><h2>Simular falhas</h2>
+<p>Serve para ver como o VMS reage quando uma câmera cai. O botão de raio derruba o vídeo da câmera pelo tempo que você informar (em segundos). Também há a falha agendada na edição da câmera (a cada X minutos por Y segundos). Durante a falha, a câmera fica <i>offline</i> com a mensagem "Falha simulada", o RTSP cai e o ONVIF continua respondendo. Ao fim, ela volta sozinha.</p></section>
+<section id="m-config"><h2>Configurações gerais</h2>
+<ul><li><b>Interface de rede (IP anunciado):</b> escolha o IP que o sistema usa nos endereços RTSP e ONVIF. Útil quando a máquina tem Wi-Fi, cabo ou Docker.</li>
+<li><b>Nova senha do admin:</b> troca a senha (mesmas regras do primeiro acesso).</li>
+<li><b>Credenciais padrão das câmeras:</b> preenchem o usuário e a senha ao criar câmeras.</li>
+<li><b>Bloqueio de login:</b> opcional. Define o máximo de tentativas inválidas e o tempo de bloqueio em minutos.</li>
+<li><b>Autenticação RTSP:</b> método de login do vídeo (ver capítulo Conectar).</li>
+<li><b>Registrar requisições ONVIF nos logs:</b> diagnóstico. Registra tudo o que o equipamento pede ao ONVIF e faz o servidor RTSP registrar as conexões (consulte com <code>sudo docker logs simcctv-mediamtx-1</code>). Desligue depois dos testes para reduzir o volume de logs.</li>
+<li><b>Perguntas de segurança:</b> configure ou altere as 3 perguntas (exige a senha atual).</li></ul></section>
+<section id="m-https"><h2>HTTPS</h2>
+<p>Em <i>Configurações &gt; Geral &gt; HTTPS</i> você ativa o acesso seguro ao painel. O sistema gera um certificado autoassinado na hora. Também é possível enviar um certificado e uma chave próprios (.pem), regenerar o certificado ou desativar. Ao mudar, o painel reinicia por alguns segundos e reabre no novo endereço; as câmeras continuam transmitindo.</p>
+<ul><li>Com HTTPS ativo, o endereço é <code>https://IP:porta</code>. Quem digitar <code>http://</code> é redirecionado automaticamente.</li>
+<li>O certificado autoassinado faz o navegador avisar na primeira visita: use <i>Avançado &gt; Continuar</i>. O aviso volta se o certificado for regenerado ou o IP do servidor mudar.</li>
+<li>Se o HTTPS falhar ao iniciar, o painel volta sozinho para HTTP.</li></ul></section>
+<section id="m-backup"><h2>Backup e restauração</h2>
+<p>Em <i>Configurações &gt; Geral &gt; Backup e restauração</i>, informe uma senha de backup (mínimo 6 caracteres) e clique em <b>Exportar backup</b>. O arquivo <code>.rsb</code> contém as câmeras e as configurações, protegido por essa senha, e <b>não inclui os arquivos de vídeo</b>. Para restaurar (por exemplo em outra máquina), escolha o arquivo, informe a senha e clique em <b>Restaurar backup</b>. A restauração <b>substitui todas as câmeras atuais</b>. O sistema avisa quais vídeos estão faltando; envie-os na aba Vídeos.</p></section>
+<section id="m-clientes"><h2>Clientes conectados</h2>
+<p>Em <i>Configurações &gt; Clientes conectados</i> você vê quem está assistindo por RTSP neste momento: IP do cliente, câmera, stream (principal ou secundário), transporte, hora em que conectou e quantidade de dados enviados. A lista atualiza a cada 5 segundos. Equipamentos que só consultam o ONVIF não aparecem aqui; veja-os nos logs.</p></section>
+<section id="m-logs"><h2>Logs do sistema</h2>
+<p>Em <i>Configurações &gt; Logs do Sistema</i> ficam os registros do aplicativo: informações, avisos e erros (logins, ações em câmeras e vídeos, início e queda de transmissões, ONVIF e mudanças de configuração). Filtre por data e hora, tipo (INFO, WARN, ERROR) e origem, pesquise no texto e use <b>Exportar CSV</b> ou <b>Exportar TXT</b> (a exportação traz todo o resultado do filtro). A tela mostra até 1000 registros, os mais recentes primeiro; o sistema guarda cerca de 20 mil.</p></section>
+<section id="m-update"><h2>Atualização e desinstalação</h2>
+<ul><li><b>Atualizar (.zip):</b> extraia a versão nova e rode <code>sudo bash install.sh</code>. Câmeras, vídeos e configurações são mantidos.</li>
+<li><b>Atualizar (.deb):</b> <code>sudo apt install ./arquivo.deb</code> por cima da versão atual.</li>
+<li><b>Desinstalar:</b> atalho <i>Desinstalar RTSP Studio</i> no menu, ou <code>sudo apt remove rtsp-studio</code> (mantém os dados) e <code>sudo apt purge rtsp-studio</code> (apaga tudo). Pelo zip: <code>sudo bash uninstall.sh</code> ou <code>sudo bash uninstall.sh --purge</code>. Somente o RTSP Studio é removido.</li></ul></section>
+<section id="m-problemas"><h2>Solução de problemas</h2>
+<table><tr><th>Problema<th>O que verificar</tr>
+<tr><td>O painel não abre em outro computador<td>Use o IP do servidor, não "localhost". Confira se o HTTPS está ativo (o endereço começa com https://) e se o firewall libera a porta do painel (padrão 8080).</tr>
+<tr><td>O VMS não encontra a câmera<td>Mesma rede e sem Wi-Fi; firewall liberando UDP 3702 e as portas ONVIF. Tente adicionar pelo IP e pela porta ONVIF da câmera.</tr>
+<tr><td>Falha na conexão por ONVIF<td>Confira usuário, senha e porta. Ligue o registro de requisições ONVIF e leia o motivo em Logs do Sistema (origem onvif).</tr>
+<tr><td>"Authentication error" no RTSP<td>Troque a <i>Autenticação RTSP</i> para Somente Basic, ou desligue a autenticação RTSP da câmera para testar.</tr>
+<tr><td>Câmera "iniciando" por muito tempo<td>O vídeo está sendo convertido; vídeos longos e de alta resolução demoram. Veja Logs do Sistema.</tr>
+<tr><td>Câmera em "erro"<td>Clique no status para ler a mensagem. Confira se o vídeo ainda existe e se o formato é válido.</tr>
+<tr><td>O vídeo não toca no navegador<td>O navegador pode não suportar o formato (ex.: H.265). O RTSP continua funcionando.</tr>
+<tr><td>A porta padrão estava ocupada<td>O instalador escolhe a próxima livre. O endereço final aparece no resumo da instalação.</tr>
+<tr><td>Esqueci a senha<td>Use <i>Esqueceu a senha?</i> no login (exige as 3 perguntas). Sem elas, contate o suporte.</tr></table></section>
+<section id="m-limites"><h2>Limitações e suporte</h2>
+<ul><li>Versão beta: ONVIF compatível com o básico do Profile S, sem certificação. Não há PTZ, áudio bidirecional nem análise real de vídeo.</li>
+<li>A falha simulada derruba o vídeo, mas o ONVIF continua respondendo. Alterações de configuração enviadas pelo equipamento (por exemplo resolução) são aceitas, mas ignoradas.</li>
+<li>O desempenho com 64 câmeras depende do hardware e de os vídeos não precisarem de conversão.</li>
+<li>Suporte e contato: <a href="https://nextiseg.site" target="_blank" rel="noopener">https://nextiseg.site</a>. O uso está sujeito à licença e aos termos do beta que acompanham o pacote.</li></ul></section>

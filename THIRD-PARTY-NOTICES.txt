@@ -1,0 +1,20 @@
+RTSP Studio - Avisos de componentes de terceiros
+
+Estes componentes NÃO fazem parte do código do RTSP Studio e mantêm suas licenças. São baixados na instalação, a partir dos repositórios oficiais do Ubuntu, do Docker Hub e do PyPI.
+
+- MediaMTX (servidor RTSP) - Licença MIT. Copyright dos autores do MediaMTX (aler9 e colaboradores). https://github.com/bluenviron/mediamtx
+  Inclui hls.js (Apache-2.0) para o player HLS.
+- FFmpeg - LGPL/GPL, conforme a compilação do pacote do Ubuntu. https://ffmpeg.org  O código-fonte está disponível nos pacotes-fonte do Ubuntu (apt source ffmpeg).
+- Python - licença PSF. https://www.python.org
+- FastAPI - MIT. Uvicorn - BSD-3-Clause. python-multipart - Apache-2.0. cryptography - Apache-2.0/BSD.
+- Docker Engine / docker.io e Docker Compose - Apache-2.0.
+- Zenity e GTK (assistente gráfico do pacote .deb) - LGPL.
+
+O texto completo de cada licença está no projeto de origem e nos pacotes instalados (/usr/share/doc).
+
+Pacote Windows (adicional)
+- Python embutido (PSF) e psutil (BSD-3-Clause).
+- FFmpeg (compilação GPL de BtbN/FFmpeg-Builds, https://github.com/BtbN/FFmpeg-Builds): licença GPL v3. Código-fonte: https://ffmpeg.org/download.html#get-sources e o repositório da compilação.
+- MediaMTX para Windows (MIT).
+- WinSW (gerenciador do serviço do Windows) - MIT. https://github.com/winsw/winsw
+- Inno Setup (gerador do instalador): licença própria, não distribuído com o programa.

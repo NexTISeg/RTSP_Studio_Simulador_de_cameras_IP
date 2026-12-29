@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login - RTSP Studio</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/theme.css"><script src="/theme.js"></script><script>document.documentElement.dataset.theme='light'</script>
+<style>
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:6vw;padding:24px;background:var(--card)}
+img{width:min(520px,44vw);height:auto;mix-blend-mode:multiply}[data-theme=dark] img{filter:invert(.9) hue-rotate(180deg);mix-blend-mode:screen}@media(max-width:800px){img{display:none}}
+.card{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0f172a33;overflow:hidden}
+.hd{background:linear-gradient(160deg,var(--pri),#1e3a8a);color:#fff;text-align:center;padding:26px 20px}.av{width:68px;height:68px;border-radius:50%;background:#ffffff30;margin:0 auto 10px;display:grid;place-items:center}
+.hd h1{margin:0;font-size:20px;font-weight:300;letter-spacing:3px}.hd small{opacity:.85}
+form{padding:20px 26px 10px}h3{margin:0 0 6px}p{color:var(--mut);margin:0 0 8px}label{display:block;margin:10px 0 4px;font-weight:600}
+form input,form select{width:100%;margin-bottom:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}input:focus,select:focus{outline:2px solid var(--pri)}
+.go{width:100%;margin-top:14px;padding:12px;border:0;border-radius:24px;background:var(--pri);color:#fff;cursor:pointer;font-weight:600}.go:hover{background:var(--prih)}
+.lk{display:block;text-align:center;margin:12px 0;color:var(--pri);cursor:pointer;font-size:13px}#e{color:var(--dt);padding:0 26px 18px;text-align:center;min-height:20px}
+</style>
+<footer id="ft" style="position:fixed;bottom:0;left:0;right:0"></footer>
+<img src="/login-art.png" alt="">
+<div class="card"><div class="hd"><div class="av" id="av"></div><h1>LOGIN DO SISTEMA</h1><small>RTSP Studio</small></div>
+<form id="f1"><label>Usuário</label><input id="u" value="admin" autocomplete="username" required><label>Senha</label><input id="p" type="password" placeholder="digite sua senha" autocomplete="current-password" required>
+<button class="go">Entrar</button><a class="lk" onclick="show('f3')">Esqueceu a senha?</a></form>
+<form id="f2" hidden></form><form id="f3" hidden><h3>Recuperar senha</h3><p>Você precisará responder às três perguntas de segurança.</p><button class="go">Continuar</button><a class="lk" onclick="show('f1')">Voltar ao login</a></form>
+<div id="e"></div></div>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const QS=['Qual o nome do seu primeiro animal de estimação?','Em que cidade você nasceu?','Qual o nome da sua primeira escola?','Qual o sobrenome de solteira da sua mãe?','Qual era o seu apelido de infância?','Qual o modelo do seu primeiro carro?','Qual o nome do seu melhor amigo de infância?','Qual a sua comida favorita?'];
+const ALERT='Atenção! Se você não configurar as perguntas de segurança, não será possível recuperar sua senha de forma independente. Nesse caso, será necessário entrar em contato com o suporte técnico.';
+const post=(u,b)=>fetch('/api/'+u,{method:'POST',headers:{'x-app':'1','Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(typeof j.detail=='string'?j.detail:'Dados inválidos. Verifique os campos.');return j});
+const err=m=>$('e').textContent=m||'';function show(n){['f1','f2','f3'].forEach(k=>$(k).hidden=k!=n);err()}
+$('av').innerHTML=I('user',36);footer($('ft'));
+$('f1').onsubmit=async e=>{e.preventDefault();err();try{const j=await post('login',{user:$('u').value,password:$('p').value});if(j.must_change)show('f2');else location='/'}catch(x){err(x.message)}};
+$('f2').innerHTML=`<h3>Primeiro acesso</h3><p>Defina uma nova senha: mínimo de 6 caracteres, 1 letra maiúscula, 1 número e 1 caractere especial.</p><label>Nova senha</label><input id="np" type="password" autocomplete="new-password"><label>Confirmar nova senha</label><input id="nc" type="password" autocomplete="new-password"><label>Perguntas de segurança (opcional)</label>`+
+[0,1,2].map(i=>`<select id="q${i}">${QS.map((q,j)=>`<option ${j==i?'selected':''}>${q}</option>`).join('')}</select><input id="a${i}" placeholder="Resposta ${i+1}" autocomplete="off">`).join('')+`<button class="go">Salvar e entrar</button><a class="lk" id="skip">Ignorar perguntas de segurança</a>`;
+async function setup(skip){err();const p=$('np').value;if(p!=$('nc').value)return err('As senhas não conferem.');let qs=[];
+if(!skip){qs=[0,1,2].map(i=>({q:$('q'+i).value,a:$('a'+i).value.trim()}));if(qs.some(x=>x.a.length<2))return err('Preencha as três respostas ou use "Ignorar perguntas de segurança".');if(new Set(qs.map(x=>x.q)).size<3)return err('Escolha três perguntas diferentes.')}else if(!confirm(ALERT))return;
+try{await post('first-setup',{password:p,skip,questions:qs});location='/'}catch(x){err(x.message)}}
+$('f2').onsubmit=e=>{e.preventDefault();setup(false)};$('skip').onclick=()=>setup(true);
+let rq=null;$('f3').onsubmit=async e=>{e.preventDefault();err();try{
+if(!rq){const j=await post('recover/questions',{});if(!j.configured)return err('As perguntas de segurança não foram configuradas. Entre em contato com o suporte técnico.');rq=j.questions;
+$('f3').innerHTML=`<h3>Recuperar senha</h3>`+rq.map((q,i)=>`<label>${esc(q)}</label><input id="r${i}" autocomplete="off">`).join('')+`<label>Nova senha</label><input id="rp" type="password" autocomplete="new-password"><label>Confirmar nova senha</label><input id="rc" type="password" autocomplete="new-password"><button class="go">Redefinir senha</button><a class="lk" onclick="location.reload()">Voltar ao login</a>`;return}
+if($('rp').value!=$('rc').value)return err('As senhas não conferem.');
+await post('recover/reset',{answers:rq.map((_,i)=>$('r'+i).value),password:$('rp').value});alert('Senha redefinida. Faça login com a nova senha.');location='/login'}catch(x){err(x.message)}};
+</script></html>

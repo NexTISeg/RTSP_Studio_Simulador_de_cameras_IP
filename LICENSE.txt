@@ -1,0 +1,11 @@
+RTSP Studio - Licença de Uso Proprietária
+Copyright (c) 2026 Samuel Ferreira (NexTISeg). Todos os direitos reservados.
+
+1. Titularidade. O RTSP Studio ("Software") é propriedade de Samuel Ferreira / NexTISeg. Esta licença não transfere a propriedade nem o código-fonte.
+2. Concessão. É concedida uma licença pessoal, não exclusiva, intransferível e revogável para instalar e usar o Software, nos termos de TERMOS-DE-USO-BETA.txt.
+3. Restrições. Sem autorização por escrito do titular, é proibido: (a) copiar, redistribuir, sublicenciar, vender ou alugar o Software; (b) modificá-lo ou criar obras derivadas; (c) descompilar ou realizar engenharia reversa, exceto quando a lei permitir; (d) remover avisos de copyright e de licença; (e) oferecer o Software, ou o nome "RTSP Studio", como serviço a terceiros.
+4. Componentes de terceiros. Mantêm as licenças próprias, listadas em THIRD-PARTY-NOTICES.txt. Esta licença não se aplica a eles.
+5. Sem garantia. O Software é fornecido "no estado em que se encontra", sem garantias de qualquer natureza. O titular não responde por danos decorrentes do uso.
+6. Rescisão. A licença termina automaticamente em caso de violação, ou por decisão do titular. Após o término, o usuário deve remover o Software.
+7. Lei aplicável. Leis da República Federativa do Brasil.
+Contato: https://nextiseg.site

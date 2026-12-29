@@ -1,0 +1,38 @@
+RTSP Studio 1.1.0 (Beta) - Versão Windows (kit de build)
+
+COMO GERAR O INSTALADOR (.exe) - em um PC com Windows 10/11 x64, com internet:
+1. Instale o Python 3 (com pip no PATH): https://www.python.org
+2. Instale o Inno Setup 6: https://jrsoftware.org/isinfo.php
+3. Extraia este pacote e dê duplo clique em windows\build.bat
+4. O instalador sai em dist\RTSP-Studio-Setup-1.1.0-beta.exe
+
+O QUE O INSTALADOR FAZ
+- Instala em C:\Program Files\RTSP Studio (Python embutido, MediaMTX e FFmpeg), sem Docker.
+- Dados em C:\ProgramData\RTSP Studio (protegidos para administradores/SYSTEM).
+- Cria o serviço de inicialização automática (serviço do Windows "RTSP Studio" (nome interno RTSPStudio)) e as regras de firewall.
+- Cria o atalho "RTSP Studio", que abre o painel. Primeiro acesso: admin / admin (troca obrigatória).
+- Vídeos: use a aba Vídeos do painel (ou copie para C:\ProgramData\RTSP Studio\data\videos como administrador).
+- Desinstalar: Configurações > Aplicativos (pergunta se deseja apagar os dados).
+
+ATENÇÃO
+- O instalador não é assinado digitalmente: o SmartScreen pode avisar "O Windows protegeu o computador". Use "Mais informações > Executar assim mesmo".
+- A porta UDP 3702 (descoberta ONVIF) pode estar em uso pelo próprio Windows; se o VMS não encontrar as câmeras, adicione-as pelo endereço ONVIF manualmente.
+- Este kit NÃO foi testado no Windows. Reporte qualquer erro de build ou de execução (logs em C:\ProgramData\RTSP Studio\data\logs).
+- O FFmpeg incluído é uma compilação GPL: mantenha THIRD-PARTY-NOTICES.txt ao redistribuir e confirme as obrigações de licença antes de vender.
+
+DIAGNÓSTICO (se o painel não abrir)
+- Veja os arquivos em C:\ProgramData\RTSP Studio: error.log e supervisor.log, e as pastas data\logs.
+- Para ver o erro na tela, abra o Prompt de Comando como administrador e rode:
+  "C:\Program Files\RTSP Studio\python\python.exe" "C:\Program Files\RTSP Studio\app\main.py" supervisor
+- Confira o serviço (também em services.msc): sc query RTSPStudio
+- O instalador pode ser gerado com Inno Setup 6 ou 7.
+
+- Rode o comando de diagnóstico em um Prompt de Comando ELEVADO (clique com o botão direito > Executar como administrador; o título da janela deve começar com "Administrador:"). Fora disso, o acesso aos dados em C:\ProgramData\RTSP Studio é negado de propósito.
+- Para reiniciar o serviço: net stop RTSPStudio e depois net start RTSPStudio.
+- Para liberar as permissões da pasta de dados (se necessário): icacls "C:\ProgramData\RTSP Studio" /reset /T
+
+- Nesta versão o arquivo de configuração fica em C:\ProgramData\RTSP Studio\data\config.env. Se uma instalação anterior falhou ao ler permissões, rode como administrador: icacls "C:\ProgramData\RTSP Studio" /reset /T e depois net stop RTSPStudio e net start RTSPStudio.
+
+- PASTA DE DADOS: o instalador pergunta onde guardar os dados (padrão C:\ProgramData). Dentro da pasta escolhida é criada a subpasta "RTSP Studio". A escolha fica gravada em datapath.txt na pasta do programa e é mantida nas atualizações. Nos comandos acima, troque C:\ProgramData\RTSP Studio pela pasta escolhida.
+
+- SERVIÇO: o instalador cria o serviço RTSPStudio (inicialização automática, reinicia sozinho em caso de falha) usando o WinSW, baixado no build. Instalações antigas, que usavam tarefa agendada, são migradas automaticamente.

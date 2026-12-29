@@ -1,0 +1,12 @@
+RTSP Studio 1.1.0 (Beta) - Termos de Uso da Versão Beta
+
+1. Esta é uma versão BETA, gratuita durante o período de testes, destinada a avaliação e testes de VMS, NVRs e integrações.
+2. O Software pode conter falhas, mudar sem aviso e ser descontinuado. Não use em ambientes críticos ou de produção.
+3. É fornecido "como está", sem garantia e sem suporte obrigatório. O titular não responde por perdas de dados, falhas de equipamentos ou outros danos.
+4. É proibido redistribuir, revender, copiar ou publicar o pacote, e fazer engenharia reversa (ver LICENSE.txt).
+5. O usuário é responsável pelos vídeos que utiliza e deve ter direito de uso sobre eles, respeitando a LGPD ao usar imagens de pessoas.
+6. O Software não envia dados para o titular. Os logs e o backup ficam no computador do usuário e só são compartilhados se ele quiser.
+7. Feedback e relatos de problemas são bem-vindos e podem ser usados para melhorar o produto, sem obrigação de retorno.
+8. O titular pode encerrar o beta a qualquer momento e solicitar a remoção do Software.
+9. Ao instalar ou usar o Software, o usuário declara ter lido e aceito estes termos e a licença.
+Contato: https://nextiseg.site
